@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>モンスター図鑑</title>
+</head>
+<body>
+  <main>
+    <h1>モンスター図鑑</h1>
+    <% if (monsters.length === 0) { %>
+      <p>モンスターはまだ登録されていません。</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">名前</th>
+            <th scope="col">種族</th>
+            <th scope="col">弱点属性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const monster of monsters) { %>
+            <tr>
+              <td><a href="/mhxx/monsters/<%= monster.id %>"><%= monster.name %></a></td>
+              <td><%= monster.species %></td>
+              <td><%= monster.weakness %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>

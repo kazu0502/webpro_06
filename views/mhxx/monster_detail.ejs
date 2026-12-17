@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= monster.name %>の詳細</title>
+</head>
+<body>
+  <main>
+    <h1><%= monster.name %>の詳細</h1>
+    <dl>
+      <dt>ID</dt>
+      <dd><%= monster.id %></dd>
+      <dt>名前</dt>
+      <dd><%= monster.name %></dd>
+      <dt>種族</dt>
+      <dd><%= monster.species %></dd>
+      <dt>弱点属性</dt>
+      <dd><%= monster.weakness %></dd>
+      <dt>生息地</dt>
+      <dd><%= monster.habitat %></dd>
+      <dt>攻略メモ</dt>
+      <dd><%= monster.notes || "未記入" %></dd>
+    </dl>
+    <p><a href="/mhxx/monsters">一覧に戻る</a></p>
+  </main>
+</body>
+</html>
