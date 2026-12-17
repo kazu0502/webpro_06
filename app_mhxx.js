@@ -35,9 +35,28 @@ const requiredMonsterFields = {
   habitat: "生息地"
 };
 const monsterNotFound = "指定されたモンスターは見つかりません。";
+const parseForm = express.urlencoded({ extended: false });
 
 function findMonster(id) {
   return monsters.find(monster => String(monster.id) === id);
+}
+
+function readMonsterFields(body) {
+  const fields = {};
+  for (const [field, label] of Object.entries(requiredMonsterFields)) {
+    const value = body[field];
+    if (typeof value !== "string" || value.trim() === "") {
+      return { error: `${label}を入力してください。` };
+    }
+    fields[field] = value.trim();
+  }
+
+  const { notes = "" } = body;
+  if (typeof notes !== "string") {
+    return { error: "攻略メモは1つの入力欄から送信してください。" };
+  }
+
+  return { fields: { ...fields, notes: notes.trim() } };
 }
 
 app.get("/mhxx/monsters", (req, res) => {
@@ -45,7 +64,7 @@ app.get("/mhxx/monsters", (req, res) => {
 });
 
 app.get("/mhxx/monsters/new", (req, res) => {
-  res.render("mhxx/monster_new");
+  res.render("mhxx/monster_form", { monster: {} });
 });
 
 app.get("/mhxx/monsters/:id", (req, res) => {
@@ -57,26 +76,26 @@ app.get("/mhxx/monsters/:id", (req, res) => {
   res.render("mhxx/monster_detail", { monster });
 });
 
+app.get("/mhxx/monsters/:id/edit", (req, res) => {
+  const monster = findMonster(req.params.id);
+  if (!monster) {
+    return res.status(404).render("mhxx/monster_not_found", { message: monsterNotFound });
+  }
+
+  res.render("mhxx/monster_form", { monster });
+});
+
 app.get("/api/mhxx/monsters", (req, res) => {
   res.json({ data: monsters });
 });
 
-app.post("/api/mhxx/monsters", express.urlencoded({ extended: false }), (req, res) => {
-  const fields = {};
-  for (const [field, label] of Object.entries(requiredMonsterFields)) {
-    const value = req.body[field];
-    if (typeof value !== "string" || value.trim() === "") {
-      return res.status(400).json({ error: `${label}を入力してください。` });
-    }
-    fields[field] = value.trim();
+app.post("/api/mhxx/monsters", parseForm, (req, res) => {
+  const { fields, error } = readMonsterFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
   }
 
-  const { notes = "" } = req.body;
-  if (typeof notes !== "string") {
-    return res.status(400).json({ error: "攻略メモは1つの入力欄から送信してください。" });
-  }
-
-  const monster = { id: nextMonsterId, ...fields, notes: notes.trim() };
+  const monster = { id: nextMonsterId, ...fields };
   monsters.push(monster);
   nextMonsterId += 1;
   res.status(201).json({ data: monster });
@@ -91,6 +110,32 @@ app.get("/api/mhxx/monsters/:id", (req, res) => {
   res.json({ data: monster });
 });
 
-app.listen(8080, "127.0.0.1", () => {
-  console.log("MHXX: http://localhost:8080/mhxx/monsters");
+app.put("/api/mhxx/monsters/:id", parseForm, (req, res) => {
+  const monster = findMonster(req.params.id);
+  if (!monster) {
+    return res.status(404).json({ error: monsterNotFound });
+  }
+
+  const { fields, error } = readMonsterFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  Object.assign(monster, fields);
+  res.json({ data: monster });
+});
+
+app.delete("/api/mhxx/monsters/:id", (req, res) => {
+  const monster = findMonster(req.params.id);
+  if (!monster) {
+    return res.status(404).json({ error: monsterNotFound });
+  }
+
+  monsters.splice(monsters.indexOf(monster), 1);
+  res.status(204).end();
+});
+
+const port = Number(process.env.MHXX_PORT ?? 8080);
+app.listen(port, "127.0.0.1", () => {
+  console.log(`MHXX: http://localhost:${port}/mhxx/monsters`);
 });

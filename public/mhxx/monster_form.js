@@ -15,18 +15,18 @@ form.addEventListener("submit", async event => {
 
   try {
     const response = await fetch(form.action, {
-      method: "POST",
+      method: form.dataset.method,
       body: new URLSearchParams(new FormData(form))
     });
     if (response.ok) {
-      window.location.assign("/mhxx/monsters");
+      window.location.assign(form.dataset.returnUrl);
       return;
     }
 
     const result = await response.json();
     errorMessage.textContent = result.error;
   } catch {
-    errorMessage.textContent = "登録できませんでした。時間をおいて再度お試しください。";
+    errorMessage.textContent = "保存できませんでした。時間をおいて再度お試しください。";
   }
   submitButton.disabled = false;
 });
