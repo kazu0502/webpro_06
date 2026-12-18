@@ -102,6 +102,25 @@ function parseInteger(value) {
   return Number(value);
 }
 
+function readWeaponFields(body) {
+  const { fields, error } = readTextFields(body, requiredWeaponFields, "補足メモ");
+  if (error) {
+    return { error };
+  }
+
+  const attack = parseInteger(body.attack);
+  if (!Number.isSafeInteger(attack) || attack < 0) {
+    return { error: "攻撃力は0以上の整数を入力してください。" };
+  }
+
+  const affinity = parseInteger(body.affinity);
+  if (!Number.isSafeInteger(affinity) || affinity < -100 || affinity > 100) {
+    return { error: "会心率は-100以上100以下の整数を入力してください。" };
+  }
+
+  return { fields: { ...fields, attack, affinity } };
+}
+
 app.get("/mhxx/monsters", (req, res) => {
   res.render("mhxx/monsters", { monsters });
 });
@@ -195,27 +214,26 @@ app.get("/mhxx/weapons/:id", (req, res) => {
   res.render("mhxx/weapon_detail", { weapon });
 });
 
+app.get("/mhxx/weapons/:id/edit", (req, res) => {
+  const weapon = findWeapon(req.params.id);
+  if (!weapon) {
+    return res.status(404).render("mhxx/weapon_not_found", { message: weaponNotFound });
+  }
+
+  res.render("mhxx/weapon_form", { weapon });
+});
+
 app.get("/api/mhxx/weapons", (req, res) => {
   res.json({ data: weapons });
 });
 
 app.post("/api/mhxx/weapons", parseForm, (req, res) => {
-  const { fields, error } = readTextFields(req.body, requiredWeaponFields, "補足メモ");
+  const { fields, error } = readWeaponFields(req.body);
   if (error) {
     return res.status(400).json({ error });
   }
 
-  const attack = parseInteger(req.body.attack);
-  if (!Number.isSafeInteger(attack) || attack < 0) {
-    return res.status(400).json({ error: "攻撃力は0以上の整数を入力してください。" });
-  }
-
-  const affinity = parseInteger(req.body.affinity);
-  if (!Number.isSafeInteger(affinity) || affinity < -100 || affinity > 100) {
-    return res.status(400).json({ error: "会心率は-100以上100以下の整数を入力してください。" });
-  }
-
-  const weapon = { id: nextWeaponId, ...fields, attack, affinity };
+  const weapon = { id: nextWeaponId, ...fields };
   weapons.push(weapon);
   nextWeaponId += 1;
   res.status(201).json({ data: weapon });
@@ -228,6 +246,31 @@ app.get("/api/mhxx/weapons/:id", (req, res) => {
   }
 
   res.json({ data: weapon });
+});
+
+app.put("/api/mhxx/weapons/:id", parseForm, (req, res) => {
+  const weapon = findWeapon(req.params.id);
+  if (!weapon) {
+    return res.status(404).json({ error: weaponNotFound });
+  }
+
+  const { fields, error } = readWeaponFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  Object.assign(weapon, fields);
+  res.json({ data: weapon });
+});
+
+app.delete("/api/mhxx/weapons/:id", (req, res) => {
+  const weapon = findWeapon(req.params.id);
+  if (!weapon) {
+    return res.status(404).json({ error: weaponNotFound });
+  }
+
+  weapons.splice(weapons.indexOf(weapon), 1);
+  res.status(204).end();
 });
 
 const port = Number(process.env.MHXX_PORT ?? 8080);

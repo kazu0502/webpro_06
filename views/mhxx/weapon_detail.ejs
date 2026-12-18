@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= weapon.name %>の詳細</title>
+  <script src="/mhxx/assets/record_delete.js" defer></script>
 </head>
 <body>
   <main>
@@ -26,6 +27,8 @@
       <dt>補足メモ</dt>
       <dd style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= weapon.notes || "未記入" %></dd>
     </dl>
+    <p><a href="/mhxx/weapons/<%= weapon.id %>/edit">編集</a></p>
+    <%- include("delete_dialog", { name: weapon.name, apiUrl: `/api/mhxx/weapons/${weapon.id}`, listUrl: "/mhxx/weapons" }) %>
     <p><a href="/mhxx/weapons">一覧に戻る</a></p>
   </main>
 </body>

@@ -1,9 +1,9 @@
 "use strict";
 
-const deleteButton = document.getElementById("monster-delete");
-const dialog = document.getElementById("monster-delete-dialog");
-const confirmButton = document.getElementById("monster-delete-confirm");
-const errorMessage = document.getElementById("monster-delete-error");
+const deleteButton = document.getElementById("record-delete");
+const dialog = document.getElementById("record-delete-dialog");
+const confirmButton = document.getElementById("record-delete-confirm");
+const errorMessage = document.getElementById("record-delete-error");
 
 deleteButton.addEventListener("click", () => dialog.showModal());
 
@@ -15,7 +15,7 @@ confirmButton.addEventListener("click", async () => {
   try {
     const response = await fetch(deleteButton.dataset.url, { method: "DELETE" });
     if (response.ok) {
-      window.location.assign("/mhxx/monsters");
+      window.location.assign(deleteButton.dataset.returnUrl);
       return;
     }
 

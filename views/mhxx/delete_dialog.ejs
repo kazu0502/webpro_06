@@ -1,0 +1,9 @@
+<button type="button" id="record-delete" data-url="<%= apiUrl %>" data-return-url="<%= listUrl %>">削除</button>
+<dialog id="record-delete-dialog" aria-labelledby="record-delete-title">
+  <h2 id="record-delete-title"><%= name %>を削除しますか？</h2>
+  <form method="dialog">
+    <button type="submit" autofocus>キャンセル</button>
+    <button type="button" id="record-delete-confirm">削除する</button>
+  </form>
+</dialog>
+<p id="record-delete-error" role="alert"></p>
