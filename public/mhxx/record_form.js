@@ -1,7 +1,7 @@
 "use strict";
 
-const form = document.getElementById("monster-form");
-const errorMessage = document.getElementById("monster-form-error");
+const form = document.getElementById("record-form");
+const errorMessage = form.querySelector("[role=alert]");
 const submitButton = form.querySelector("button[type=submit]");
 
 form.addEventListener("submit", async event => {

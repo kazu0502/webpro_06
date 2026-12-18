@@ -8,13 +8,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %></title>
-  <script src="/mhxx/assets/monster_form.js" defer></script>
+  <script src="/mhxx/assets/record_form.js" defer></script>
 </head>
 <body>
   <main>
     <h1><%= title %></h1>
     <p>名前・種族・弱点属性・生息地は必須です。</p>
-    <form id="monster-form" action="<%= apiUrl %>" method="post"
+    <form id="record-form" action="<%= apiUrl %>" method="post"
           data-method="<%= editing ? 'PUT' : 'POST' %>" data-return-url="<%= returnUrl %>">
       <p>
         <label for="name">名前</label><br>
@@ -36,7 +36,7 @@
         <label for="notes">攻略メモ（任意）</label><br>
         <textarea id="notes" name="notes" rows="4"><%= monster.notes %></textarea>
       </p>
-      <p id="monster-form-error" role="alert"></p>
+      <p role="alert"></p>
       <button type="submit"><%= editing ? "保存" : "登録" %></button>
     </form>
     <p><a href="<%= returnUrl %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a></p>

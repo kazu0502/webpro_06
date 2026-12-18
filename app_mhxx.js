@@ -51,11 +51,18 @@ const weapons = [
 ];
 
 let nextMonsterId = Math.max(0, ...monsters.map(monster => monster.id)) + 1;
+let nextWeaponId = Math.max(0, ...weapons.map(weapon => weapon.id)) + 1;
 const requiredMonsterFields = {
   name: "名前",
   species: "種族",
   weakness: "弱点属性",
   habitat: "生息地"
+};
+const requiredWeaponFields = {
+  name: "武器名",
+  type: "武器種",
+  element: "属性",
+  materials: "必要素材"
 };
 const monsterNotFound = "指定されたモンスターは見つかりません。";
 const weaponNotFound = "指定された武器は見つかりません。";
@@ -69,9 +76,9 @@ function findWeapon(id) {
   return weapons.find(weapon => String(weapon.id) === id);
 }
 
-function readMonsterFields(body) {
+function readTextFields(body, requiredFields, notesLabel) {
   const fields = {};
-  for (const [field, label] of Object.entries(requiredMonsterFields)) {
+  for (const [field, label] of Object.entries(requiredFields)) {
     const value = body[field];
     if (typeof value !== "string" || value.trim() === "") {
       return { error: `${label}を入力してください。` };
@@ -81,10 +88,18 @@ function readMonsterFields(body) {
 
   const { notes = "" } = body;
   if (typeof notes !== "string") {
-    return { error: "攻略メモは1つの入力欄から送信してください。" };
+    return { error: `${notesLabel}は1つの入力欄から送信してください。` };
   }
 
   return { fields: { ...fields, notes: notes.trim() } };
+}
+
+function parseInteger(value) {
+  if (typeof value !== "string" || !/^[+-]?\d+$/.test(value.trim())) {
+    return NaN;
+  }
+
+  return Number(value);
 }
 
 app.get("/mhxx/monsters", (req, res) => {
@@ -118,7 +133,7 @@ app.get("/api/mhxx/monsters", (req, res) => {
 });
 
 app.post("/api/mhxx/monsters", parseForm, (req, res) => {
-  const { fields, error } = readMonsterFields(req.body);
+  const { fields, error } = readTextFields(req.body, requiredMonsterFields, "攻略メモ");
   if (error) {
     return res.status(400).json({ error });
   }
@@ -144,7 +159,7 @@ app.put("/api/mhxx/monsters/:id", parseForm, (req, res) => {
     return res.status(404).json({ error: monsterNotFound });
   }
 
-  const { fields, error } = readMonsterFields(req.body);
+  const { fields, error } = readTextFields(req.body, requiredMonsterFields, "攻略メモ");
   if (error) {
     return res.status(400).json({ error });
   }
@@ -167,6 +182,10 @@ app.get("/mhxx/weapons", (req, res) => {
   res.render("mhxx/weapons", { weapons });
 });
 
+app.get("/mhxx/weapons/new", (req, res) => {
+  res.render("mhxx/weapon_new");
+});
+
 app.get("/mhxx/weapons/:id", (req, res) => {
   const weapon = findWeapon(req.params.id);
   if (!weapon) {
@@ -178,6 +197,28 @@ app.get("/mhxx/weapons/:id", (req, res) => {
 
 app.get("/api/mhxx/weapons", (req, res) => {
   res.json({ data: weapons });
+});
+
+app.post("/api/mhxx/weapons", parseForm, (req, res) => {
+  const { fields, error } = readTextFields(req.body, requiredWeaponFields, "補足メモ");
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  const attack = parseInteger(req.body.attack);
+  if (!Number.isSafeInteger(attack) || attack < 0) {
+    return res.status(400).json({ error: "攻撃力は0以上の整数を入力してください。" });
+  }
+
+  const affinity = parseInteger(req.body.affinity);
+  if (!Number.isSafeInteger(affinity) || affinity < -100 || affinity > 100) {
+    return res.status(400).json({ error: "会心率は-100以上100以下の整数を入力してください。" });
+  }
+
+  const weapon = { id: nextWeaponId, ...fields, attack, affinity };
+  weapons.push(weapon);
+  nextWeaponId += 1;
+  res.status(201).json({ data: weapon });
 });
 
 app.get("/api/mhxx/weapons/:id", (req, res) => {
