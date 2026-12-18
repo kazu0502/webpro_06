@@ -50,6 +50,42 @@ const weapons = [
   }
 ];
 
+const quests = [
+  {
+    id: 1,
+    name: "ショウグンギザミを愛でたくて",
+    category: "村",
+    difficulty: "★4",
+    objective: "ショウグンギザミ1匹の捕獲",
+    target: "ショウグンギザミ",
+    location: "火山",
+    rewards: "5,100z",
+    completed: false
+  },
+  {
+    id: 2,
+    name: "ぷくぅーっ！ザボアザギル！",
+    category: "村",
+    difficulty: "★8",
+    objective: "ザボアザギル1頭の狩猟",
+    target: "ザボアザギル",
+    location: "氷海",
+    rewards: "4,500z",
+    completed: false
+  },
+  {
+    id: 3,
+    name: "熱愛発覚！？ 竜達の密会！",
+    category: "集会所",
+    difficulty: "★7",
+    objective: "ライゼクス1頭とリオレイア1頭の狩猟",
+    target: "ライゼクス、リオレイア",
+    location: "遺跡平原",
+    rewards: "13,800z",
+    completed: false
+  }
+];
+
 let nextMonsterId = Math.max(0, ...monsters.map(monster => monster.id)) + 1;
 let nextWeaponId = Math.max(0, ...weapons.map(weapon => weapon.id)) + 1;
 const requiredMonsterFields = {
@@ -66,6 +102,7 @@ const requiredWeaponFields = {
 };
 const monsterNotFound = "指定されたモンスターは見つかりません。";
 const weaponNotFound = "指定された武器は見つかりません。";
+const questNotFound = "指定されたクエストは見つかりません。";
 const parseForm = express.urlencoded({ extended: false });
 
 function findMonster(id) {
@@ -74,6 +111,10 @@ function findMonster(id) {
 
 function findWeapon(id) {
   return weapons.find(weapon => String(weapon.id) === id);
+}
+
+function findQuest(id) {
+  return quests.find(quest => String(quest.id) === id);
 }
 
 function readTextFields(body, requiredFields, notesLabel) {
@@ -271,6 +312,32 @@ app.delete("/api/mhxx/weapons/:id", (req, res) => {
 
   weapons.splice(weapons.indexOf(weapon), 1);
   res.status(204).end();
+});
+
+app.get("/mhxx/quests", (req, res) => {
+  res.render("mhxx/quests", { quests });
+});
+
+app.get("/mhxx/quests/:id", (req, res) => {
+  const quest = findQuest(req.params.id);
+  if (!quest) {
+    return res.status(404).render("mhxx/quest_not_found", { message: questNotFound });
+  }
+
+  res.render("mhxx/quest_detail", { quest });
+});
+
+app.get("/api/mhxx/quests", (req, res) => {
+  res.json({ data: quests });
+});
+
+app.get("/api/mhxx/quests/:id", (req, res) => {
+  const quest = findQuest(req.params.id);
+  if (!quest) {
+    return res.status(404).json({ error: questNotFound });
+  }
+
+  res.json({ data: quest });
 });
 
 const port = Number(process.env.MHXX_PORT ?? 8080);
