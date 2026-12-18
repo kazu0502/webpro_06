@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>武器図鑑</title>
+</head>
+<body>
+  <main>
+    <h1>武器図鑑</h1>
+    <% if (weapons.length === 0) { %>
+      <p>武器はまだ登録されていません。</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">武器名</th>
+            <th scope="col">武器種</th>
+            <th scope="col">攻撃力</th>
+            <th scope="col">属性</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for (const weapon of weapons) { %>
+            <tr>
+              <td><a href="/mhxx/weapons/<%= weapon.id %>"><%= weapon.name %></a></td>
+              <td><%= weapon.type %></td>
+              <td><%= weapon.attack %></td>
+              <td><%= weapon.element %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>

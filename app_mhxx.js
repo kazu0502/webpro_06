@@ -27,6 +27,29 @@ const monsters = [
   }
 ];
 
+const weapons = [
+  {
+    id: 1,
+    name: "真飛竜刀【双獄炎】（LV6）",
+    type: "太刀",
+    attack: 300,
+    affinity: 10,
+    element: "火44",
+    materials: "獰猛化雌火竜厚鱗×3、獰猛化火竜厚鱗×3、煌炎の雫×3、獰猛化狩猟の証Ⅵ×1",
+    notes: ""
+  },
+  {
+    id: 2,
+    name: "鎧裂鎌ドヒキサキ（LV5）",
+    type: "太刀",
+    attack: 330,
+    affinity: 5,
+    element: "無属性",
+    materials: "鎧裂狩猟の証5×1、鎧裂の剛爪×3、鎧裂の重龍頭殻×4、極上黒真珠×4",
+    notes: ""
+  }
+];
+
 let nextMonsterId = Math.max(0, ...monsters.map(monster => monster.id)) + 1;
 const requiredMonsterFields = {
   name: "名前",
@@ -35,10 +58,15 @@ const requiredMonsterFields = {
   habitat: "生息地"
 };
 const monsterNotFound = "指定されたモンスターは見つかりません。";
+const weaponNotFound = "指定された武器は見つかりません。";
 const parseForm = express.urlencoded({ extended: false });
 
 function findMonster(id) {
   return monsters.find(monster => String(monster.id) === id);
+}
+
+function findWeapon(id) {
+  return weapons.find(weapon => String(weapon.id) === id);
 }
 
 function readMonsterFields(body) {
@@ -133,6 +161,32 @@ app.delete("/api/mhxx/monsters/:id", (req, res) => {
 
   monsters.splice(monsters.indexOf(monster), 1);
   res.status(204).end();
+});
+
+app.get("/mhxx/weapons", (req, res) => {
+  res.render("mhxx/weapons", { weapons });
+});
+
+app.get("/mhxx/weapons/:id", (req, res) => {
+  const weapon = findWeapon(req.params.id);
+  if (!weapon) {
+    return res.status(404).render("mhxx/weapon_not_found", { message: weaponNotFound });
+  }
+
+  res.render("mhxx/weapon_detail", { weapon });
+});
+
+app.get("/api/mhxx/weapons", (req, res) => {
+  res.json({ data: weapons });
+});
+
+app.get("/api/mhxx/weapons/:id", (req, res) => {
+  const weapon = findWeapon(req.params.id);
+  if (!weapon) {
+    return res.status(404).json({ error: weaponNotFound });
+  }
+
+  res.json({ data: weapon });
 });
 
 const port = Number(process.env.MHXX_PORT ?? 8080);
