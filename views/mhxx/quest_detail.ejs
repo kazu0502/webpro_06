@@ -20,7 +20,7 @@
       <dt>クリア状況</dt>
       <dd><%= quest.completed ? "クリア済み" : "未クリア" %></dd>
       <dt>達成条件</dt>
-      <dd><%= quest.objective %></dd>
+      <dd style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= quest.objective %></dd>
       <dt>対象モンスター</dt>
       <dd><%= quest.target || "なし" %></dd>
       <dt>目的地</dt>

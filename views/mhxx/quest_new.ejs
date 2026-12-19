@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クエストの新規登録</title>
+  <script src="/mhxx/assets/record_form.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>クエストの新規登録</h1>
+    <p>クリア状況は「未クリア」で登録されます。</p>
+    <form id="record-form" action="/api/mhxx/quests" method="post"
+          data-method="POST" data-return-url="/mhxx/quests">
+      <p>
+        <label for="name">クエスト名</label><br>
+        <input id="name" name="name" required>
+      </p>
+      <p>
+        <label for="category">区分</label><br>
+        <input id="category" name="category" required placeholder="例 村、集会所">
+      </p>
+      <p>
+        <label for="difficulty">難易度</label><br>
+        <input id="difficulty" name="difficulty" required placeholder="例 ★4">
+      </p>
+      <p>
+        <label for="objective">達成条件</label><br>
+        <textarea id="objective" name="objective" rows="3" required></textarea>
+      </p>
+      <p>
+        <label for="target">対象モンスター（任意）</label><br>
+        <input id="target" name="target">
+      </p>
+      <p>
+        <label for="location">目的地</label><br>
+        <input id="location" name="location" required>
+      </p>
+      <p>
+        <label for="rewards">メイン報酬金</label><br>
+        <input id="rewards" name="rewards" required placeholder="例 5,100z">
+      </p>
+      <p role="alert"></p>
+      <button type="submit">登録</button>
+    </form>
+    <p><a href="/mhxx/quests">一覧に戻る</a></p>
+  </main>
+</body>
+</html>

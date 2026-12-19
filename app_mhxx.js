@@ -88,6 +88,7 @@ const quests = [
 
 let nextMonsterId = Math.max(0, ...monsters.map(monster => monster.id)) + 1;
 let nextWeaponId = Math.max(0, ...weapons.map(weapon => weapon.id)) + 1;
+let nextQuestId = Math.max(0, ...quests.map(quest => quest.id)) + 1;
 const requiredMonsterFields = {
   name: "名前",
   species: "種族",
@@ -99,6 +100,14 @@ const requiredWeaponFields = {
   type: "武器種",
   element: "属性",
   materials: "必要素材"
+};
+const requiredQuestFields = {
+  name: "クエスト名",
+  category: "区分",
+  difficulty: "難易度",
+  objective: "達成条件",
+  location: "目的地",
+  rewards: "メイン報酬金"
 };
 const monsterNotFound = "指定されたモンスターは見つかりません。";
 const weaponNotFound = "指定された武器は見つかりません。";
@@ -117,7 +126,7 @@ function findQuest(id) {
   return quests.find(quest => String(quest.id) === id);
 }
 
-function readTextFields(body, requiredFields, notesLabel) {
+function readTextFields(body, requiredFields, optionalField, optionalLabel) {
   const fields = {};
   for (const [field, label] of Object.entries(requiredFields)) {
     const value = body[field];
@@ -127,12 +136,13 @@ function readTextFields(body, requiredFields, notesLabel) {
     fields[field] = value.trim();
   }
 
-  const { notes = "" } = body;
-  if (typeof notes !== "string") {
-    return { error: `${notesLabel}は1つの入力欄から送信してください。` };
+  const { [optionalField]: value = "" } = body;
+  if (typeof value !== "string") {
+    return { error: `${optionalLabel}は1つの入力欄から送信してください。` };
   }
 
-  return { fields: { ...fields, notes: notes.trim() } };
+  fields[optionalField] = value.trim();
+  return { fields };
 }
 
 function parseInteger(value) {
@@ -144,7 +154,7 @@ function parseInteger(value) {
 }
 
 function readWeaponFields(body) {
-  const { fields, error } = readTextFields(body, requiredWeaponFields, "補足メモ");
+  const { fields, error } = readTextFields(body, requiredWeaponFields, "notes", "補足メモ");
   if (error) {
     return { error };
   }
@@ -193,7 +203,7 @@ app.get("/api/mhxx/monsters", (req, res) => {
 });
 
 app.post("/api/mhxx/monsters", parseForm, (req, res) => {
-  const { fields, error } = readTextFields(req.body, requiredMonsterFields, "攻略メモ");
+  const { fields, error } = readTextFields(req.body, requiredMonsterFields, "notes", "攻略メモ");
   if (error) {
     return res.status(400).json({ error });
   }
@@ -219,7 +229,7 @@ app.put("/api/mhxx/monsters/:id", parseForm, (req, res) => {
     return res.status(404).json({ error: monsterNotFound });
   }
 
-  const { fields, error } = readTextFields(req.body, requiredMonsterFields, "攻略メモ");
+  const { fields, error } = readTextFields(req.body, requiredMonsterFields, "notes", "攻略メモ");
   if (error) {
     return res.status(400).json({ error });
   }
@@ -318,6 +328,10 @@ app.get("/mhxx/quests", (req, res) => {
   res.render("mhxx/quests", { quests });
 });
 
+app.get("/mhxx/quests/new", (req, res) => {
+  res.render("mhxx/quest_new");
+});
+
 app.get("/mhxx/quests/:id", (req, res) => {
   const quest = findQuest(req.params.id);
   if (!quest) {
@@ -329,6 +343,23 @@ app.get("/mhxx/quests/:id", (req, res) => {
 
 app.get("/api/mhxx/quests", (req, res) => {
   res.json({ data: quests });
+});
+
+app.post("/api/mhxx/quests", parseForm, (req, res) => {
+  const { fields, error } = readTextFields(req.body, requiredQuestFields, "target", "対象モンスター");
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  const { completed = "false" } = req.body;
+  if (completed !== "true" && completed !== "false") {
+    return res.status(400).json({ error: "クリア状況にはtrueまたはfalseを指定してください。" });
+  }
+
+  const quest = { id: nextQuestId, ...fields, completed: completed === "true" };
+  quests.push(quest);
+  nextQuestId += 1;
+  res.status(201).json({ data: quest });
 });
 
 app.get("/api/mhxx/quests/:id", (req, res) => {
