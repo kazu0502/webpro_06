@@ -186,6 +186,10 @@ function readQuestFields(body, defaultCompleted) {
   return { fields: { ...fields, completed: completed === "true" } };
 }
 
+app.get("/mhxx", (req, res) => {
+  res.render("mhxx/index");
+});
+
 app.get("/mhxx/monsters", (req, res) => {
   res.render("mhxx/monsters", { monsters });
 });
@@ -416,5 +420,5 @@ app.delete("/api/mhxx/quests/:id", (req, res) => {
 
 const port = Number(process.env.MHXX_PORT ?? 8080);
 app.listen(port, "127.0.0.1", () => {
-  console.log(`MHXX: http://localhost:${port}/mhxx/monsters`);
+  console.log(`MHXX: http://localhost:${port}/mhxx`);
 });
