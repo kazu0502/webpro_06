@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= quest.name %>の詳細</title>
+  <script src="/mhxx/assets/record_delete.js" defer></script>
 </head>
 <body>
   <main>
@@ -28,6 +29,8 @@
       <dt>メイン報酬金</dt>
       <dd><%= quest.rewards %></dd>
     </dl>
+    <p><a href="/mhxx/quests/<%= quest.id %>/edit">編集</a></p>
+    <%- include("delete_dialog", { name: quest.name, apiUrl: `/api/mhxx/quests/${quest.id}`, listUrl: "/mhxx/quests" }) %>
     <p><a href="/mhxx/quests">一覧に戻る</a></p>
   </main>
 </body>

@@ -172,6 +172,20 @@ function readWeaponFields(body) {
   return { fields: { ...fields, attack, affinity } };
 }
 
+function readQuestFields(body, defaultCompleted) {
+  const { fields, error } = readTextFields(body, requiredQuestFields, "target", "対象モンスター");
+  if (error) {
+    return { error };
+  }
+
+  const { completed = defaultCompleted } = body;
+  if (completed !== "true" && completed !== "false") {
+    return { error: "クリア状況にはtrueまたはfalseを指定してください。" };
+  }
+
+  return { fields: { ...fields, completed: completed === "true" } };
+}
+
 app.get("/mhxx/monsters", (req, res) => {
   res.render("mhxx/monsters", { monsters });
 });
@@ -341,22 +355,26 @@ app.get("/mhxx/quests/:id", (req, res) => {
   res.render("mhxx/quest_detail", { quest });
 });
 
+app.get("/mhxx/quests/:id/edit", (req, res) => {
+  const quest = findQuest(req.params.id);
+  if (!quest) {
+    return res.status(404).render("mhxx/quest_not_found", { message: questNotFound });
+  }
+
+  res.render("mhxx/quest_form", { quest });
+});
+
 app.get("/api/mhxx/quests", (req, res) => {
   res.json({ data: quests });
 });
 
 app.post("/api/mhxx/quests", parseForm, (req, res) => {
-  const { fields, error } = readTextFields(req.body, requiredQuestFields, "target", "対象モンスター");
+  const { fields, error } = readQuestFields(req.body, "false");
   if (error) {
     return res.status(400).json({ error });
   }
 
-  const { completed = "false" } = req.body;
-  if (completed !== "true" && completed !== "false") {
-    return res.status(400).json({ error: "クリア状況にはtrueまたはfalseを指定してください。" });
-  }
-
-  const quest = { id: nextQuestId, ...fields, completed: completed === "true" };
+  const quest = { id: nextQuestId, ...fields };
   quests.push(quest);
   nextQuestId += 1;
   res.status(201).json({ data: quest });
@@ -369,6 +387,31 @@ app.get("/api/mhxx/quests/:id", (req, res) => {
   }
 
   res.json({ data: quest });
+});
+
+app.put("/api/mhxx/quests/:id", parseForm, (req, res) => {
+  const quest = findQuest(req.params.id);
+  if (!quest) {
+    return res.status(404).json({ error: questNotFound });
+  }
+
+  const { fields, error } = readQuestFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
+  Object.assign(quest, fields);
+  res.json({ data: quest });
+});
+
+app.delete("/api/mhxx/quests/:id", (req, res) => {
+  const quest = findQuest(req.params.id);
+  if (!quest) {
+    return res.status(404).json({ error: questNotFound });
+  }
+
+  quests.splice(quests.indexOf(quest), 1);
+  res.status(204).end();
 });
 
 const port = Number(process.env.MHXX_PORT ?? 8080);

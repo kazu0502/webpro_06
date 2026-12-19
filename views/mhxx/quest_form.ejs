@@ -1,0 +1,64 @@
+<% const editing = quest.id !== undefined;
+   const title = editing ? `${quest.name}の編集` : "クエストの新規登録";
+   const apiUrl = editing ? `/api/mhxx/quests/${quest.id}` : "/api/mhxx/quests";
+   const returnUrl = editing ? `/mhxx/quests/${quest.id}` : "/mhxx/quests"; %>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <script src="/mhxx/assets/record_form.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1><%= title %></h1>
+    <% if (!editing) { %>
+      <p>クリア状況は「未クリア」で登録されます。</p>
+    <% } %>
+    <form id="record-form" action="<%= apiUrl %>" method="post"
+          data-method="<%= editing ? 'PUT' : 'POST' %>" data-return-url="<%= returnUrl %>">
+      <p>
+        <label for="name">クエスト名</label><br>
+        <input id="name" name="name" value="<%= quest.name %>" required>
+      </p>
+      <p>
+        <label for="category">区分</label><br>
+        <input id="category" name="category" value="<%= quest.category %>" required placeholder="例 村、集会所">
+      </p>
+      <p>
+        <label for="difficulty">難易度</label><br>
+        <input id="difficulty" name="difficulty" value="<%= quest.difficulty %>" required placeholder="例 ★4">
+      </p>
+      <p>
+        <label for="objective">達成条件</label><br>
+        <textarea id="objective" name="objective" rows="3" required><%= quest.objective %></textarea>
+      </p>
+      <p>
+        <label for="target">対象モンスター（任意）</label><br>
+        <input id="target" name="target" value="<%= quest.target %>">
+      </p>
+      <p>
+        <label for="location">目的地</label><br>
+        <input id="location" name="location" value="<%= quest.location %>" required>
+      </p>
+      <p>
+        <label for="rewards">メイン報酬金</label><br>
+        <input id="rewards" name="rewards" value="<%= quest.rewards %>" required placeholder="例 5,100z">
+      </p>
+      <% if (editing) { %>
+        <p>
+          <label for="completed">クリア状況</label><br>
+          <select id="completed" name="completed" required>
+            <option value="false"<%= quest.completed ? "" : " selected" %>>未クリア</option>
+            <option value="true"<%= quest.completed ? " selected" : "" %>>クリア済み</option>
+          </select>
+        </p>
+      <% } %>
+      <p role="alert"></p>
+      <button type="submit"><%= editing ? "保存" : "登録" %></button>
+    </form>
+    <p><a href="<%= returnUrl %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a></p>
+  </main>
+</body>
+</html>
