@@ -8,49 +8,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %></title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
   <script src="/mhxx/assets/record_form.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1><%= title %></h1>
-    <form id="record-form" action="<%= apiUrl %>" method="post"
+  <%- include("page_header", { section: "weapons" }) %>
+  <main class="page page--narrow">
+    <div class="page-heading">
+      <h1><%= title %></h1>
+    </div>
+    <form class="form-panel" id="record-form" action="<%= apiUrl %>" method="post"
           data-method="<%= editing ? 'PUT' : 'POST' %>" data-return-url="<%= returnUrl %>">
       <p>
-        <label for="name">武器名</label><br>
+        <label for="name">武器名</label>
         <input id="name" name="name" value="<%= weapon.name %>" required>
       </p>
       <p>
-        <label for="type">武器種</label><br>
+        <label for="type">武器種</label>
         <input id="type" name="type" value="<%= weapon.type %>" required>
       </p>
       <p>
-        <label for="attack">攻撃力</label><br>
+        <label for="attack">攻撃力</label>
         <input id="attack" name="attack" type="number" value="<%= weapon.attack %>"
                min="0" step="1" required aria-describedby="attack-hint">
         <small id="attack-hint">0以上の整数</small>
       </p>
       <p>
-        <label for="affinity">会心率（%）</label><br>
+        <label for="affinity">会心率（%）</label>
         <input id="affinity" name="affinity" type="number" value="<%= weapon.affinity %>"
                min="-100" max="100" step="1" required aria-describedby="affinity-hint">
         <small id="affinity-hint">-100〜100の整数</small>
       </p>
-      <p>
-        <label for="element">属性</label><br>
+      <p class="form-wide">
+        <label for="element">属性</label>
         <input id="element" name="element" value="<%= weapon.element %>" required placeholder="例 火44、無属性">
       </p>
-      <p>
-        <label for="materials">必要素材</label><br>
+      <p class="form-wide">
+        <label for="materials">必要素材</label>
         <textarea id="materials" name="materials" rows="4" required placeholder="素材名と個数を入力"><%= weapon.materials %></textarea>
       </p>
-      <p>
-        <label for="notes">補足メモ（任意）</label><br>
+      <p class="form-wide">
+        <label for="notes">補足メモ（任意）</label>
         <textarea id="notes" name="notes" rows="4"><%= weapon.notes %></textarea>
       </p>
-      <p role="alert"></p>
-      <button type="submit"><%= editing ? "保存" : "登録" %></button>
+      <p class="form-wide error-message" role="alert"></p>
+      <div class="page-actions form-wide">
+        <button class="button" type="submit"><%= editing ? "保存" : "登録" %></button>
+        <a class="button button--secondary" href="<%= returnUrl %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a>
+      </div>
     </form>
-    <p><a href="<%= returnUrl %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a></p>
   </main>
 </body>
 </html>

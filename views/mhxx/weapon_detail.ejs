@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= weapon.name %>の詳細</title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
   <script src="/mhxx/assets/record_delete.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1><%= weapon.name %>の詳細</h1>
-    <dl>
+  <%- include("page_header", { section: "weapons" }) %>
+  <main class="page page--narrow">
+    <div class="page-heading">
+      <h1><%= weapon.name %>の詳細</h1>
+    </div>
+    <dl class="detail-panel">
       <dt>ID</dt>
       <dd><%= weapon.id %></dd>
       <dt>武器名</dt>
@@ -23,13 +27,15 @@
       <dt>会心率</dt>
       <dd><%= weapon.affinity %>%</dd>
       <dt>必要素材</dt>
-      <dd style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= weapon.materials %></dd>
+      <dd class="multiline"><%= weapon.materials %></dd>
       <dt>補足メモ</dt>
-      <dd style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= weapon.notes || "未記入" %></dd>
+      <dd class="multiline"><%= weapon.notes || "未記入" %></dd>
     </dl>
-    <p><a href="/mhxx/weapons/<%= weapon.id %>/edit">編集</a></p>
-    <%- include("delete_dialog", { name: weapon.name, apiUrl: `/api/mhxx/weapons/${weapon.id}`, listUrl: "/mhxx/weapons" }) %>
-    <p><a href="/mhxx/weapons">一覧に戻る</a></p>
+    <div class="page-actions">
+      <a class="button" href="/mhxx/weapons/<%= weapon.id %>/edit">編集</a>
+      <%- include("delete_dialog", { name: weapon.name, apiUrl: `/api/mhxx/weapons/${weapon.id}`, listUrl: "/mhxx/weapons" }) %>
+      <a class="button button--secondary" href="/mhxx/weapons">一覧に戻る</a>
+    </div>
   </main>
 </body>
 </html>

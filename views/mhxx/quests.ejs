@@ -4,34 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>クエスト管理</title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
 </head>
 <body>
-  <main>
-    <h1>クエスト管理</h1>
-    <p><a href="/mhxx/quests/new">クエストを新規登録</a></p>
+  <%- include("page_header", { section: "quests" }) %>
+  <main class="page">
+    <div class="page-heading">
+      <h1>クエスト管理</h1>
+      <a class="button" href="/mhxx/quests/new">クエストを新規登録</a>
+    </div>
     <% if (quests.length === 0) { %>
-      <p>クエストはまだ登録されていません。</p>
+      <p class="empty-panel">クエストはまだ登録されていません。</p>
     <% } else { %>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">クエスト名</th>
-            <th scope="col">区分</th>
-            <th scope="col">難易度</th>
-            <th scope="col">クリア状況</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% for (const quest of quests) { %>
+      <div class="table-panel">
+        <table class="record-table">
+          <thead>
             <tr>
-              <td><a href="/mhxx/quests/<%= quest.id %>"><%= quest.name %></a></td>
-              <td><%= quest.category %></td>
-              <td><%= quest.difficulty %></td>
-              <td><%= quest.completed ? "クリア済み" : "未クリア" %></td>
+              <th scope="col">クエスト名</th>
+              <th scope="col">区分</th>
+              <th scope="col">難易度</th>
+              <th scope="col">クリア状況</th>
             </tr>
-          <% } %>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            <% for (const quest of quests) { %>
+              <tr>
+                <td><a href="/mhxx/quests/<%= quest.id %>"><%= quest.name %></a></td>
+                <td><%= quest.category %></td>
+                <td><%= quest.difficulty %></td>
+                <td><span class="status<%= quest.completed ? ' status--completed' : '' %>"><%= quest.completed ? "クリア済み" : "未クリア" %></span></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
     <% } %>
   </main>
 </body>

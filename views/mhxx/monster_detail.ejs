@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= monster.name %>の詳細</title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
   <script src="/mhxx/assets/record_delete.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1><%= monster.name %>の詳細</h1>
-    <dl>
+  <%- include("page_header", { section: "monsters" }) %>
+  <main class="page page--narrow">
+    <div class="page-heading">
+      <h1><%= monster.name %>の詳細</h1>
+    </div>
+    <dl class="detail-panel">
       <dt>ID</dt>
       <dd><%= monster.id %></dd>
       <dt>名前</dt>
@@ -21,11 +25,13 @@
       <dt>生息地</dt>
       <dd><%= monster.habitat %></dd>
       <dt>攻略メモ</dt>
-      <dd style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= monster.notes || "未記入" %></dd>
+      <dd class="multiline"><%= monster.notes || "未記入" %></dd>
     </dl>
-    <p><a href="/mhxx/monsters/<%= monster.id %>/edit">編集</a></p>
-    <%- include("delete_dialog", { name: monster.name, apiUrl: `/api/mhxx/monsters/${monster.id}`, listUrl: "/mhxx/monsters" }) %>
-    <p><a href="/mhxx/monsters">一覧に戻る</a></p>
+    <div class="page-actions">
+      <a class="button" href="/mhxx/monsters/<%= monster.id %>/edit">編集</a>
+      <%- include("delete_dialog", { name: monster.name, apiUrl: `/api/mhxx/monsters/${monster.id}`, listUrl: "/mhxx/monsters" }) %>
+      <a class="button button--secondary" href="/mhxx/monsters">一覧に戻る</a>
+    </div>
   </main>
 </body>
 </html>

@@ -4,15 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MHXX関連システム</title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
 </head>
 <body>
-  <main>
-    <h1>MHXX関連システム</h1>
+  <%- include("page_header", { section: "home" }) %>
+  <main class="page">
+    <div class="hero">
+      <h1>MHXX関連システム</h1>
+    </div>
     <nav aria-label="機能一覧">
-      <ul>
-        <li><a href="/mhxx/monsters">モンスター図鑑</a></li>
-        <li><a href="/mhxx/weapons">武器図鑑</a></li>
-        <li><a href="/mhxx/quests">クエスト管理</a></li>
+      <ul class="module-grid">
+        <li>
+          <a class="module-card" href="/mhxx/monsters" aria-labelledby="monsters-title" aria-describedby="monsters-description">
+            <span class="module-card__title" id="monsters-title">モンスター図鑑</span>
+            <span class="module-card__description" id="monsters-description">弱点属性・生息地・攻略メモ</span>
+            <span class="module-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="module-card module-card--weapons" href="/mhxx/weapons" aria-labelledby="weapons-title" aria-describedby="weapons-description">
+            <span class="module-card__title" id="weapons-title">武器図鑑</span>
+            <span class="module-card__description" id="weapons-description">攻撃力・会心率・強化素材</span>
+            <span class="module-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="module-card module-card--quests" href="/mhxx/quests" aria-labelledby="quests-title" aria-describedby="quests-description">
+            <span class="module-card__title" id="quests-title">クエスト管理</span>
+            <span class="module-card__description" id="quests-description">達成条件・報酬金・クリア状況</span>
+            <span class="module-card__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </main>

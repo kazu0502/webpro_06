@@ -4,34 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>武器図鑑</title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
 </head>
 <body>
-  <main>
-    <h1>武器図鑑</h1>
-    <p><a href="/mhxx/weapons/new">武器を新規登録</a></p>
+  <%- include("page_header", { section: "weapons" }) %>
+  <main class="page">
+    <div class="page-heading">
+      <h1>武器図鑑</h1>
+      <a class="button" href="/mhxx/weapons/new">武器を新規登録</a>
+    </div>
     <% if (weapons.length === 0) { %>
-      <p>武器はまだ登録されていません。</p>
+      <p class="empty-panel">武器はまだ登録されていません。</p>
     <% } else { %>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">武器名</th>
-            <th scope="col">武器種</th>
-            <th scope="col">攻撃力</th>
-            <th scope="col">属性</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% for (const weapon of weapons) { %>
+      <div class="table-panel">
+        <table class="record-table">
+          <thead>
             <tr>
-              <td><a href="/mhxx/weapons/<%= weapon.id %>"><%= weapon.name %></a></td>
-              <td><%= weapon.type %></td>
-              <td><%= weapon.attack %></td>
-              <td><%= weapon.element %></td>
+              <th scope="col">武器名</th>
+              <th scope="col">武器種</th>
+              <th scope="col">攻撃力</th>
+              <th scope="col">属性</th>
             </tr>
-          <% } %>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            <% for (const weapon of weapons) { %>
+              <tr>
+                <td><a href="/mhxx/weapons/<%= weapon.id %>"><%= weapon.name %></a></td>
+                <td><%= weapon.type %></td>
+                <td><%= weapon.attack %></td>
+                <td><%= weapon.element %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
     <% } %>
   </main>
 </body>

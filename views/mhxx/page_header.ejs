@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-name" href="/mhxx">MHXX</a>
+    <% if (section !== "home") { %>
+      <nav class="section-nav" aria-label="機能一覧">
+        <a href="/mhxx/monsters"<%- section === "monsters" ? ' aria-current="location"' : "" %>>モンスター図鑑</a>
+        <a href="/mhxx/weapons"<%- section === "weapons" ? ' aria-current="location"' : "" %>>武器図鑑</a>
+        <a href="/mhxx/quests"<%- section === "quests" ? ' aria-current="location"' : "" %>>クエスト管理</a>
+      </nav>
+    <% } %>
+  </div>
+</header>

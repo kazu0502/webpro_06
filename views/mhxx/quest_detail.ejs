@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= quest.name %>の詳細</title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
   <script src="/mhxx/assets/record_delete.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1><%= quest.name %>の詳細</h1>
-    <dl>
+  <%- include("page_header", { section: "quests" }) %>
+  <main class="page page--narrow">
+    <div class="page-heading">
+      <h1><%= quest.name %>の詳細</h1>
+    </div>
+    <dl class="detail-panel">
       <dt>ID</dt>
       <dd><%= quest.id %></dd>
       <dt>クエスト名</dt>
@@ -19,9 +23,9 @@
       <dt>難易度</dt>
       <dd><%= quest.difficulty %></dd>
       <dt>クリア状況</dt>
-      <dd><%= quest.completed ? "クリア済み" : "未クリア" %></dd>
+      <dd><span class="status<%= quest.completed ? ' status--completed' : '' %>"><%= quest.completed ? "クリア済み" : "未クリア" %></span></dd>
       <dt>達成条件</dt>
-      <dd style="white-space: pre-wrap; overflow-wrap: anywhere;"><%= quest.objective %></dd>
+      <dd class="multiline"><%= quest.objective %></dd>
       <dt>対象モンスター</dt>
       <dd><%= quest.target || "なし" %></dd>
       <dt>目的地</dt>
@@ -29,9 +33,11 @@
       <dt>メイン報酬金</dt>
       <dd><%= quest.rewards %></dd>
     </dl>
-    <p><a href="/mhxx/quests/<%= quest.id %>/edit">編集</a></p>
-    <%- include("delete_dialog", { name: quest.name, apiUrl: `/api/mhxx/quests/${quest.id}`, listUrl: "/mhxx/quests" }) %>
-    <p><a href="/mhxx/quests">一覧に戻る</a></p>
+    <div class="page-actions">
+      <a class="button" href="/mhxx/quests/<%= quest.id %>/edit">編集</a>
+      <%- include("delete_dialog", { name: quest.name, apiUrl: `/api/mhxx/quests/${quest.id}`, listUrl: "/mhxx/quests" }) %>
+      <a class="button button--secondary" href="/mhxx/quests">一覧に戻る</a>
+    </div>
   </main>
 </body>
 </html>

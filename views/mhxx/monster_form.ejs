@@ -8,38 +8,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %></title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
   <script src="/mhxx/assets/record_form.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1><%= title %></h1>
-    <p>名前・種族・弱点属性・生息地は必須です。</p>
-    <form id="record-form" action="<%= apiUrl %>" method="post"
+  <%- include("page_header", { section: "monsters" }) %>
+  <main class="page page--narrow">
+    <div class="page-heading">
+      <h1><%= title %></h1>
+    </div>
+    <p class="page-hint">名前・種族・弱点属性・生息地は必須です。</p>
+    <form class="form-panel" id="record-form" action="<%= apiUrl %>" method="post"
           data-method="<%= editing ? 'PUT' : 'POST' %>" data-return-url="<%= returnUrl %>">
       <p>
-        <label for="name">名前</label><br>
+        <label for="name">名前</label>
         <input id="name" name="name" value="<%= monster.name %>" required>
       </p>
       <p>
-        <label for="species">種族</label><br>
+        <label for="species">種族</label>
         <input id="species" name="species" value="<%= monster.species %>" required>
       </p>
       <p>
-        <label for="weakness">弱点属性</label><br>
+        <label for="weakness">弱点属性</label>
         <input id="weakness" name="weakness" value="<%= monster.weakness %>" required>
       </p>
       <p>
-        <label for="habitat">生息地</label><br>
+        <label for="habitat">生息地</label>
         <input id="habitat" name="habitat" value="<%= monster.habitat %>" required>
       </p>
-      <p>
-        <label for="notes">攻略メモ（任意）</label><br>
+      <p class="form-wide">
+        <label for="notes">攻略メモ（任意）</label>
         <textarea id="notes" name="notes" rows="4"><%= monster.notes %></textarea>
       </p>
-      <p role="alert"></p>
-      <button type="submit"><%= editing ? "保存" : "登録" %></button>
+      <p class="form-wide error-message" role="alert"></p>
+      <div class="page-actions form-wide">
+        <button class="button" type="submit"><%= editing ? "保存" : "登録" %></button>
+        <a class="button button--secondary" href="<%= returnUrl %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a>
+      </div>
     </form>
-    <p><a href="<%= returnUrl %>"><%= editing ? "詳細に戻る" : "一覧に戻る" %></a></p>
   </main>
 </body>
 </html>

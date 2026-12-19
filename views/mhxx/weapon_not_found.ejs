@@ -4,12 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>武器が見つかりません</title>
+  <link rel="stylesheet" href="/mhxx/assets/styles.css">
 </head>
 <body>
-  <main>
-    <h1>武器が見つかりません</h1>
-    <p><%= message %></p>
-    <p><a href="/mhxx/weapons">一覧に戻る</a></p>
+  <%- include("page_header", { section: "weapons" }) %>
+  <main class="page page--narrow">
+    <div class="page-heading">
+      <h1>武器が見つかりません</h1>
+    </div>
+    <p class="empty-panel"><%= message %></p>
+    <div class="page-actions">
+      <a class="button button--secondary" href="/mhxx/weapons">一覧に戻る</a>
+    </div>
   </main>
 </body>
 </html>
