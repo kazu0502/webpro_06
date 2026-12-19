@@ -4,7 +4,7 @@
 
 MHXXのクエスト情報と利用者のクリア状況を管理する。
 
-[ソースコード（GitHub）](https://github.com/kazu0502/webpro_06) · [設計時の下書き](../../spec.md)
+[ソースコード（GitHub）](https://github.com/kazu0502/webpro_06)
 
 ## システム構成
 
@@ -67,7 +67,7 @@ flowchart TD
     Confirm -->|削除する（成功）| List
 ```
 
-削除確認にはHTMLの `<dialog>` を使い、詳細画面を開いたまま確定またはキャンセルを選べるようにする。対象が見つからない詳細・編集URLには、一覧へ戻るリンクを含む `404` ページを返す。
+削除確認にはHTMLの `<dialog>` を使う。対象が見つからない詳細・編集URLには、一覧へ戻るリンクを含む `404` ページを返す。
 
 ## REST API
 
@@ -79,7 +79,7 @@ flowchart TD
 | `PUT` | `/api/mhxx/quests/:id` | 指定IDの内容とクリア状況を更新 | `200`。`data` に更新後の1件を返す |
 | `DELETE` | `/api/mhxx/quests/:id` | 指定IDを削除 | `204`。本文なし |
 
-`POST` と `PUT` は、データ構造の表にある必須項目を `application/x-www-form-urlencoded` 形式で送る。更新対象はURLのIDで指定する。文字列の前後の空白を取り除き、必須項目が欠けているか空の場合は入力不備とする。省略または空欄の `target` は空文字列として保存する。
+`POST` と `PUT` は、データ構造の表にある必須項目を `application/x-www-form-urlencoded` 形式で送る。文字列の前後の空白を取り除き、必須項目が欠けているか空の場合は入力不備とする。省略または空欄の `target` は空文字列として保存する。
 
 - `POST` で `completed` を省略すると `false` になる。新規登録フォームはこの既定値を使う。
 - `PUT` では `completed` が必須。クリア状況だけを変更するときも、ほかの項目を現在の値で送る。`completed` の入力は文字列 `true` または `false` に限り、保存時に真偽値へ変換する。
