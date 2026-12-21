@@ -11,7 +11,6 @@
   --danger: #9b332e;
   --danger-bg: #fbefec;
   --radius: 1rem;
-  --shadow: 0 8px 26px #263e2e0c;
   font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
 }
 
@@ -134,24 +133,12 @@ h1 {
 }
 
 .hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
   align-items: center;
   min-height: clamp(13rem, 30vw, 20rem);
-  overflow: hidden;
   border-radius: calc(var(--radius) + 0.25rem);
   padding: clamp(1.6rem, 6vw, 4.5rem);
-  background: linear-gradient(105deg, #16352b, #295644);
-}
-
-.hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: repeating-radial-gradient(ellipse at 90% 105%, transparent 0 15px, #d3c59c2c 16px 17px, transparent 18px 28px);
-  mask-image: linear-gradient(90deg, transparent 28%, #000 95%);
-  content: "";
+  background: var(--forest-deep);
 }
 
 .hero h1 {
@@ -174,7 +161,6 @@ h1 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .module-card {
@@ -185,17 +171,8 @@ h1 {
   gap: 0.45rem 0.75rem;
   height: 100%;
   min-height: 8rem;
-  border-top: 3px solid var(--card-accent, #59806d);
   padding: 1.35rem;
   text-decoration: none;
-}
-
-.module-card--weapons {
-  --card-accent: #a66239;
-}
-
-.module-card--quests {
-  --card-accent: #687399;
 }
 
 .module-card:hover {
@@ -438,7 +415,6 @@ h1 {
   padding: clamp(1rem, 5vw, 1.75rem);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 20px 55px #15271e40;
 }
 
 .delete-dialog::backdrop {
