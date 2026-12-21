@@ -36,7 +36,7 @@
    node app_mhxx.js
    ```
 
-2. ターミナルに表示されたURLをブラウザーで開く。 [既定のURL（http://localhost:8080/mhxx）](http://localhost:8080/mhxx)
+2. ターミナルに表示されたURLをブラウザーで開く。既定のURLは <http://localhost:8080/mhxx>。
 3. トップページから「モンスター図鑑」「武器図鑑」「クエスト管理」を選び、それぞれの一覧が開くことを確認する。
 
 ## 終了と再起動

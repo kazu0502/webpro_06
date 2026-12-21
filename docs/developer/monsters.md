@@ -13,7 +13,8 @@ Node.js上のExpressが画面へのGETリクエストを受け取り、EJSで生
 | ファイル | 役割 |
 | --- | --- |
 | [app_mhxx.js](../../app_mhxx.js) | 初期データ、IDの発行、入力検証、画面とAPIのルーティング |
-| [一覧](../../views/mhxx/monsters.ejs)、[詳細](../../views/mhxx/monster_detail.ejs)、[フォーム](../../views/mhxx/monster_form.ejs)、[404画面](../../views/mhxx/monster_not_found.ejs) | EJSによる画面表示。追加と編集は同じフォームを使う |
+| [一覧](../../views/mhxx/monsters.ejs)、[詳細](../../views/mhxx/monster_detail.ejs)、[404画面](../../views/mhxx/monster_not_found.ejs) | EJSによる画面表示 |
+| [monster_form.ejs](../../views/mhxx/monster_form.ejs) | 新規登録と編集の共通フォーム。新規登録時はサーバーが空のデータを渡して直接表示する |
 | [フォーム送信](../../public/mhxx/record_form.js)、[削除処理](../../public/mhxx/record_delete.js)、[削除確認](../../views/mhxx/delete_dialog.ejs) | APIへの送信、入力エラーの表示、削除確認 |
 | [共通CSS](../../public/mhxx/styles.css) | 一覧、詳細、フォームの共通デザイン |
 
@@ -81,7 +82,7 @@ flowchart TD
 
 ### エラー時の処理
 
-入力不備は `400`、存在しないIDへの取得・更新・削除は `404` を返す。APIはJSONの `error` に理由を入れ、これらの応答を返すときは保存済みのデータを保持する。
+URLの `:id` は保存済みIDの文字列表現と照合する。`abc` や `01` は存在しないIDとして扱う。APIは入力不備に `400`、存在しないIDへの取得・更新・削除に `404` を返す。JSONの `error` に理由を入れ、保存済みのデータは保持する。
 
 登録・編集フォームはAPIのエラー理由を表示し、入力値を保持する。削除時のAPIエラーは詳細に表示する。通信や応答の読み取りに失敗した場合は、再試行を促す案内を表示する。
 
